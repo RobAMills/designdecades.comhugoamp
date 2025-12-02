@@ -1,0 +1,74 @@
+baseURL = "https://decadedesign.com/"
+languageCode = "en-us"
+title = "Design Decades"
+enableEmoji = true
+
+[pagination]
+pagerSize = 12
+
+[outputs]
+  home = ["HTML"]
+
+[markup.goldmark.renderer]
+unsafe = true
+
+ignoreLogs = ["warning-goldmark-raw-html"]
+
+[params]
+  description = "Vintage design inspiration from decades past"
+  author = "Design Decades"
+  
+  # Business info
+  [params.business]
+    address = "123 Design Street, Vintage City, VC 12345"
+    phone = "(555) 123-4567"
+    email = "hello@decadedesign.com"
+  
+  # 1990s Minimalist Calm color palette (configurable)
+  [params.colors]
+    primary = "#7C8E8A"          # soft sage
+    accent = "#B8B8A8"           # warm gray
+    secondary = "#9C9BA3"        # mauve gray
+    background = "#F5F5F0"       # off white
+    text = "#4A4A48"             # soft black
+    lightText = "#8A8A84"        # medium gray
+    border = "#D8D8D0"           # light gray
+
+  # Pagination settings
+  [params.pagination]
+    infiniteScroll = true
+    itemsPerPage = 12
+
+  # Social & branding
+  [params.social]
+    pinterest = "https://pinterest.com/designdecades"
+    instagram = ""
+    twitter = ""
+
+# Menu
+# Main header navigation (content only)
+[[menu.main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+# Footer menu (legal, about, contact)
+[[menu.footer]]
+  name = "Privacy"
+  url = "/privacy/"
+  weight = 1
+
+[[menu.footer]]
+  name = "Terms"
+  url = "/terms/"
+  weight = 2
+
+[[menu.footer]]
+  name = "About"
+  url = "/about/"
+  weight = 3
+
+[[menu.footer]]
+  name = "Contact"
+  url = "/contact/"
+  weight = 4

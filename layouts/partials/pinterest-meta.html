@@ -1,0 +1,33 @@
+<!-- Pinterest Rich Pin Meta Tags -->
+{{ if .IsPage }}
+  <meta property="pinterest:media" content="{{ .Site.BaseURL }}{{ .Params.image }}">
+  <meta property="pinterest:description" content="{{ .Params.pinDescription | default .Summary }}">
+  
+  <!-- Structured Data for Rich Pins -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "{{ .Title }}",
+    "description": "{{ .Params.pinDescription | default .Summary | plainify }}",
+    "image": "{{ .Site.BaseURL }}{{ .Params.image }}",
+    "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
+    "author": {
+      "@type": "Organization",
+      "name": "{{ .Site.Title }}"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "{{ .Site.Title }}"
+    }
+  }
+  </script>
+{{ else }}
+  <!-- Homepage / List Page Meta -->
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+{{ end }}
+
+<!-- General Pinterest Verification (add your site verification code if needed) -->
+<meta name="pinterest-site-verification" content="">

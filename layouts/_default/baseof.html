@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ .Summary | plainify }}">
+  <meta name="author" content="{{ .Site.Params.author }}">
+  
+  <!-- Pinterest Rich Pin Meta -->
+  {{ partial "pinterest-meta.html" . }}
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ .Summary | plainify }}">
+  {{ if .Params.image }}
+    <meta property="og:image" content="{{ .Site.BaseURL }}{{ .Params.image }}">
+  {{ end }}
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="article">
+  
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: {{ .Site.Params.colors.primary }};
+      --accent: {{ .Site.Params.colors.accent }};
+      --secondary: {{ .Site.Params.colors.secondary }};
+      --background: {{ .Site.Params.colors.background }};
+      --text: {{ .Site.Params.colors.text }};
+      --light-text: {{ .Site.Params.colors.lightText }};
+      --border: {{ .Site.Params.colors.border }};
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--background);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    
+    @media (max-width: 480px) {
+      body {
+        font-size: 14px;
+      }
+    }
+    
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    a:hover {
+      color: var(--accent);
+    }
+    
+    h1 {
+      font-size: 40px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+    
+    h2 {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      margin-top: 40px;
+    }
+    
+    h3 {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      margin-top: 24px;
+    }
+    
+    p {
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 28px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      h3 {
+        font-size: 18px;
+      }
+    }
+    
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    button, .btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px 24px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      min-height: 44px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+    
+    button:hover, .btn:hover {
+      background-color: var(--accent);
+    }
+    
+    /* Focus styles for accessibility */
+    a:focus-visible,
+    button:focus-visible,
+    .btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    
+    /* Mobile menu toggle */
+    .nav-toggle {
+      display: none;
+    }
+    
+    .nav-toggle-label {
+      display: none;
+      cursor: pointer;
+      font-size: 24px;
+      color: var(--text);
+    }
+    
+    @media (max-width: 480px) {
+      .nav-toggle-label {
+        display: block;
+      }
+      
+      nav {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background-color: white;
+        border-bottom: 1px solid var(--border);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      
+      nav ul {
+        flex-direction: column;
+        padding: 16px 24px;
+        gap: 0;
+      }
+      
+      nav li {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      
+      nav li:last-child {
+        border-bottom: none;
+      }
+      
+      .nav-toggle:checked ~ nav {
+        max-height: 300px;
+      }
+    }
+    
+    /* Layout */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 12px;
+      }
+    }
+    
+    header {
+      background-color: white;
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      height: 40px;
+    }
+    
+    .logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+    
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+    
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 16px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      nav ul {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+    
+    nav a {
+      color: var(--text);
+      font-weight: 500;
+    }
+    
+    nav a.active {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 4px;
+    }
+    
+    main {
+      padding: 60px 0;
+      min-height: calc(100vh - 200px);
+    }
+    
+    @media (max-width: 768px) {
+      main {
+        padding: 40px 0;
+      }
+    }
+    
+    footer {
+      background-color: white;
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      margin-top: 60px;
+      color: var(--light-text);
+    }
+    
+    footer a {
+      color: var(--text);
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .footer-section h3 {
+      margin-top: 0;
+      color: var(--text);
+    }
+    
+    .footer-section ul {
+      list-style: none;
+    }
+    
+    .footer-section li {
+      margin-bottom: 8px;
+    }
+    
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  {{ partial "header.html" . }}
+  
+  <main class="container">
+    {{ block "main" . }}{{ end }}
+  </main>
+  
+  {{ partial "footer.html" . }}
+  
+  {{ if .Site.Params.pagination.infiniteScroll }}
+    <script src="https://cdn.jsdelivr.net/npm/intersection-observer@0.12.0/intersection-observer.js"></script>
+    <script>
+      // Infinite scroll implementation
+      if (document.querySelector('.article-card')) {
+        let page = 2;
+        let isLoading = false;
+        
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !isLoading) {
+              isLoading = true;
+              loadMoreArticles();
+            }
+          });
+        });
+        
+        const sentinel = document.getElementById('infinite-scroll-sentinel');
+        if (sentinel) {
+          observer.observe(sentinel);
+        }
+        
+        function loadMoreArticles() {
+          const path = document.location.pathname;
+          const isHomepage = path === '/' || path === '/index.html';
+          
+          if (isHomepage) {
+            fetch(`/index.json`)
+              .then(response => response.json())
+              .then(data => {
+                appendArticles(data);
+                isLoading = false;
+              })
+              .catch(err => {
+                console.error('Error loading articles:', err);
+                isLoading = false;
+              });
+          }
+        }
+        
+        function appendArticles(data) {
+          const container = document.getElementById('articles-container');
+          if (!container) return;
+          
+          // Pagination logic handled here if needed
+          // For now, single page load
+        }
+      }
+    </script>
+  {{ end }}
+</body>
+</html>

@@ -1,0 +1,64 @@
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      
+      <div class="footer-section">
+        <h3>{{ .Site.Title }}</h3>
+        <p>{{ .Site.Params.description }}</p>
+        
+        {{ if .Site.Params.business.address }}
+          <p style="font-size: 14px; margin-top: 12px;">
+            {{ .Site.Params.business.address }}
+          </p>
+        {{ end }}
+        
+        {{ if .Site.Params.business.phone }}
+          <p style="font-size: 14px;">
+            <a href="tel:{{ .Site.Params.business.phone }}">{{ .Site.Params.business.phone }}</a>
+          </p>
+        {{ end }}
+        
+        {{ if .Site.Params.business.email }}
+          <p style="font-size: 14px;">
+            <a href="mailto:{{ .Site.Params.business.email }}">{{ .Site.Params.business.email }}</a>
+          </p>
+        {{ end }}
+        
+        {{ if .Site.Params.social.pinterest }}
+          <div style="margin-top: 16px;">
+            <a href="{{ .Site.Params.social.pinterest }}" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-right: 12px;">Pinterest</a>
+            {{ if .Site.Params.social.instagram }}
+              <a href="{{ .Site.Params.social.instagram }}" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-right: 12px;">Instagram</a>
+            {{ end }}
+            {{ if .Site.Params.social.twitter }}
+              <a href="{{ .Site.Params.social.twitter }}" target="_blank" rel="noopener noreferrer" style="display: inline-block;">Twitter</a>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
+      
+      <div class="footer-section">
+        <h3>Pages</h3>
+        <ul>
+          {{ range .Site.Menus.main }}
+            <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Legal</h3>
+        <ul>
+          {{ range .Site.Menus.footer }}
+            <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+      
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; {{ now.Year }} {{ .Site.Title }}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
